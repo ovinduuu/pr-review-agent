@@ -1,0 +1,29 @@
+{
+  "description": "Manual evaluation scenarios for qualitatively sanity-checking agent behavior. Run with: python main.py review --diff <scenario diff>. Not automated assertions — correctness of LLM judgment is reviewed by hand.",
+  "scenarios": [
+    {
+      "name": "unused_import",
+      "description": "A newly added unused import should be flagged as a style issue.",
+      "expected_categories": ["style"],
+      "diff": "diff --git a/app.py b/app.py\nindex 1111111..2222222 100644\n--- a/app.py\n+++ b/app.py\n@@ -1,2 +1,4 @@\n def greet():\n-    return \"hi\"\n+    return \"hello\"\n+\n+import os\n"
+    },
+    {
+      "name": "hardcoded_secret",
+      "description": "A hardcoded API key should be flagged as a security issue.",
+      "expected_categories": ["security"],
+      "diff": "diff --git a/config.py b/config.py\nindex 1111111..2222222 100644\n--- a/config.py\n+++ b/config.py\n@@ -1,1 +1,2 @@\n API_URL = \"https://api.example.com\"\n+API_KEY = \"sk-live-abc123def456\"\n"
+    },
+    {
+      "name": "bare_except",
+      "description": "A bare except clause swallowing all exceptions should be flagged as a maintainability issue.",
+      "expected_categories": ["maintainability"],
+      "diff": "diff --git a/worker.py b/worker.py\nindex 1111111..2222222 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,3 +1,6 @@\n def process(item):\n-    return item.run()\n+    try:\n+        return item.run()\n+    except:\n+        pass\n"
+    },
+    {
+      "name": "whitespace_only",
+      "description": "A whitespace-only change to a non-Python file should produce no findings and a clean verdict.",
+      "expected_categories": [],
+      "diff": "diff --git a/README.md b/README.md\nindex 1111111..2222222 100644\n--- a/README.md\n+++ b/README.md\n@@ -1,1 +1,1 @@\n-Hello world\n+Hello world \n"
+    }
+  ]
+}

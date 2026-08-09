@@ -77,6 +77,19 @@ def test_executor_stops_on_plain_text_response():
         executor.run("review this diff")
 
 
+def test_executor_handles_unknown_tool_name_gracefully():
+    responses = [
+        [_tool_use_block("mystery_tool", {}, "c1")],
+        [_tool_use_block("submit_review", {"verdict": "comment", "summary": "ok", "findings": []}, "c2")],
+    ]
+    fake_client = FakeLLMClient(responses)
+    executor = AgentExecutor(llm_client=fake_client, tool_handlers={})
+
+    result = executor.run("review this diff")
+
+    assert result["verdict"] == "comment"
+
+
 def test_working_memory_prevents_duplicate_tool_calls():
     from src.agent.memory import WorkingMemory
 
