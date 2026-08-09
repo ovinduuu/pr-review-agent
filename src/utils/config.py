@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     anthropic_api_key: str
+    anthropic_model: str = "claude-sonnet-5"
     github_token: str | None = None
 
     app_env: str = "development"
