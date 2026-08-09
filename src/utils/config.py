@@ -1,5 +1,4 @@
 from functools import lru_cache
-from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -13,8 +12,6 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     log_level: str = "INFO"
-
-    chroma_persist_dir: Path = Path("./data/chroma")
 
     api_host: str = "0.0.0.0"
     api_port: int = 8000

@@ -48,7 +48,7 @@ flowchart TD
 | Language | Python 3.11+ |
 | LLM | Anthropic Claude (tool use / function calling) |
 | API | FastAPI + uvicorn |
-| Vector store | Chroma (embedded, local persistence) |
+| Retrieval | TF-IDF cosine similarity (scikit-learn) over the guideline knowledge base |
 | Static analysis | ruff |
 | Config | pydantic-settings |
 | Testing | pytest |
@@ -121,10 +121,10 @@ pytest
 ## Implementation Progress
 
 - [x] Repository scaffold, configuration, and dependency management
-- [ ] Logging and error handling foundation
-- [ ] Core agent and tool-calling loop
-- [ ] Tools: diff parsing, guideline retrieval, linting, GitHub fetch
-- [ ] Knowledge base and retrieval wiring
+- [x] Logging and error handling foundation
+- [x] Core agent and tool-calling loop
+- [x] Tools: diff parsing, linting, GitHub fetch
+- [x] Knowledge base and retrieval wiring
 - [ ] End-to-end agent workflow
 - [ ] REST API and CLI interface
 - [ ] Full test suite
