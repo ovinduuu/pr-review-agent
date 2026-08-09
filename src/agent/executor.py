@@ -1,4 +1,5 @@
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 from src.agent.agent import AGENT_TOOLS, build_system_prompt
 from src.agent.memory import WorkingMemory

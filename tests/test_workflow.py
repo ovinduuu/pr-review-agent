@@ -1,3 +1,4 @@
+from typing import ClassVar
 from unittest.mock import patch
 
 import pytest
@@ -20,8 +21,8 @@ index 1111111..2222222 100644
 
 
 class FakeExecutor:
-    captured_messages: list[str] = []
-    captured_handlers: list[dict] = []
+    captured_messages: ClassVar[list[str]] = []
+    captured_handlers: ClassVar[list[dict]] = []
 
     def __init__(self, llm_client, tool_handlers):
         FakeExecutor.captured_handlers.append(tool_handlers)
@@ -52,9 +53,8 @@ def test_missing_diff_file_raises(tmp_path):
 
 
 def test_diff_with_no_files_raises():
-    with patch("src.agent.workflow.AgentExecutor", FakeExecutor):
-        with pytest.raises(ReviewInputError):
-            run_review(diff_text="not a real diff")
+    with patch("src.agent.workflow.AgentExecutor", FakeExecutor), pytest.raises(ReviewInputError):
+        run_review(diff_text="not a real diff")
 
 
 def test_run_review_resolves_local_diff_and_builds_handlers(tmp_path, monkeypatch):

@@ -22,6 +22,7 @@ def run_ruff(file_path: str, content: str) -> list[dict[str, Any]]:
             capture_output=True,
             text=True,
             timeout=30,
+            check=False,
         )
     except FileNotFoundError:
         logger.error("ruff executable not found; is it installed?")

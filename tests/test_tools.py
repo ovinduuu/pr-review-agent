@@ -52,6 +52,24 @@ class TestLinter:
         issues = run_ruff("app.py", content)
         assert issues == []
 
+    def test_missing_ruff_executable_fails_safe(self):
+        with patch("src.tools.linter.subprocess.run", side_effect=FileNotFoundError):
+            assert run_ruff("app.py", "print(1)\n") == []
+
+    def test_timeout_fails_safe(self):
+        import subprocess
+
+        with patch(
+            "src.tools.linter.subprocess.run",
+            side_effect=subprocess.TimeoutExpired(cmd="ruff", timeout=30),
+        ):
+            assert run_ruff("app.py", "print(1)\n") == []
+
+    def test_malformed_output_fails_safe(self):
+        fake_result = type("FakeResult", (), {"stdout": "not json", "stderr": ""})()
+        with patch("src.tools.linter.subprocess.run", return_value=fake_result):
+            assert run_ruff("app.py", "print(1)\n") == []
+
 
 class TestGitHubFetch:
     def test_rejects_non_pr_url(self):
