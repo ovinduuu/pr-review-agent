@@ -125,8 +125,8 @@ pytest
 - [x] Core agent and tool-calling loop
 - [x] Tools: diff parsing, linting, GitHub fetch
 - [x] Knowledge base and retrieval wiring
-- [ ] End-to-end agent workflow
-- [ ] REST API and CLI interface
+- [x] End-to-end agent workflow
+- [x] REST API and CLI interface
 - [ ] Full test suite
 - [ ] Finalized documentation
 
